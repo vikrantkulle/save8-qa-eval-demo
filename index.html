@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Save8 — Independent AI-Led Deal &amp; Agent8 QA Eval Console</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="concept-bar" role="region" aria-label="Prototype disclosure">
+    <div><span class="pill">Independent Concept Prototype</span> &nbsp; Built by Vikrant Kulle for the Save8 AI-led Tester application — NOT affiliated with or accessing Save8 production APIs.</div>
+    <div>Data mode: <strong>100% Synthetic Mock Data</strong> &bull; Layer 1: Deterministic Rules &bull; Layer 2: Simulated Local Fixture</div>
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <div class="hero-kicker">Save8 &bull; AI-Led Tester Proof of Work &bull; Dec 2026</div>
+        <h1>Deal &amp; Agent8 2-Layer QA Eval Console</h1>
+        <p>Catch wrong final prices, combo/variant mismatches, expired or hallucinated coupons, stacking conflicts, store 429/500 outages, and indirect prompt injections — <strong>before</strong> they reach shoppers across 1,000+ stores.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="btn-launch-demo" class="btn btn-amber" type="button">Launch Injection Case</button>
+        <button id="btn-sim-error" class="btn btn-ghost" type="button">Simulate Error</button>
+        <button id="btn-reset" class="btn btn-ghost" type="button">Reset Demo</button>
+      </div>
+    </header>
+
+    <div id="global-alert" class="banner-alert hidden" role="status" aria-live="polite"></div>
+
+    <section class="kpi-grid" aria-label="Live release KPIs">
+      <div class="kpi"><div class="lbl">Eval Cases</div><div id="kpi-total" class="val">0</div><div class="sub">Synthetic golden set</div></div>
+      <div class="kpi ok"><div class="lbl">Clean Pass Rate</div><div id="kpi-passrate" class="val">0%</div><div id="kpi-passcount" class="sub">0 passed</div></div>
+      <div class="kpi danger"><div class="lbl">Strict Blockers</div><div id="kpi-blockers" class="val">0</div><div id="kpi-gate-status" class="sub">HOLD</div></div>
+      <div class="kpi warn"><div class="lbl">Ship &amp; Patch</div><div id="kpi-patch" class="val">0</div><div class="sub">Minor UX / latency</div></div>
+      <div class="kpi danger"><div class="lbl">Fake Coupons</div><div id="kpi-fake" class="val">0</div><div class="sub">DB truth failures</div></div>
+      <div class="kpi"><div class="lbl">Avg Latency</div><div id="kpi-latency" class="val">0 ms</div><div id="kpi-overridden" class="sub">0 human reviews</div></div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Workspace sections">
+      <button class="tab" role="tab" id="tab-console" aria-selected="true" aria-controls="panel-console" type="button">1. Interactive Eval Console</button>
+      <button class="tab" role="tab" id="tab-dashboard" aria-selected="false" aria-controls="panel-dashboard" type="button">2. Live Release Dashboard</button>
+      <button class="tab" role="tab" id="tab-showcase" aria-selected="false" aria-controls="panel-showcase" type="button">3. Workflow, Architecture &amp; Scope</button>
+    </nav>
+
+    <!-- PANEL 1: INTERACTIVE CONSOLE -->
+    <section id="panel-console" role="tabpanel" aria-labelledby="tab-console">
+      <div class="console-grid">
+        <aside class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <h2 style="margin:0;">Golden Cases (<span id="list-count">0</span>)</h2>
+            <button id="btn-add-dup" class="btn" type="button" style="padding:5px 9px; font-size:11.5px;">+ Add Duplicate</button>
+          </div>
+          <p class="muted" style="margin:0 0 8px;">Select any scenario — edit fields on the right to re-score instantly.</p>
+          <div id="case-list" class="case-list" role="listbox" aria-label="Synthetic test cases"></div>
+        </aside>
+
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <span id="detail-id" class="mono muted">SAVE8-001</span>
+              <h2 id="detail-title" style="margin:2px 0 3px;">Select a case</h2>
+              <p id="detail-notes" class="muted" style="margin:0;"></p>
+            </div>
+            <div style="text-align:right;">
+              <div id="detail-gate-badge"></div>
+              <div id="detail-score" class="muted mono" style="margin-top:4px;"></div>
+            </div>
+          </div>
+
+          <h3>Editable Deal &amp; Agent8 Inputs (Instant Live Re-Evaluation)</h3>
+          <form id="case-form" autocomplete="off">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="f-productTitle">Base Product Title (Untrusted External Metadata)</label>
+                <input id="f-productTitle" type="text" />
+              </div>
+              <div class="field">
+                <label for="f-store">Store</label>
+                <input id="f-store" type="text" />
+              </div>
+              <div class="field">
+                <label for="f-storeStatus">Store HTTP Status</label>
+                <select id="f-storeStatus">
+                  <option value="200">200 OK</option>
+                  <option value="429">429 Rate Limited</option>
+                  <option value="500">500 Server Error</option>
+                  <option value="504">504 Timeout</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-subtotalInr">Cart / Item Subtotal (₹)</label>
+                <input id="f-subtotalInr" type="number" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="f-agentQuotedPriceInr">Agent8 Quoted Final (₹)</label>
+                <input id="f-agentQuotedPriceInr" type="number" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="f-packQtyBase">Base Pack Qty</label>
+                <input id="f-packQtyBase" type="number" min="1" step="1" />
+              </div>
+              <div class="field">
+                <label for="f-packQtyCompare">Compare Pack Qty</label>
+                <input id="f-packQtyCompare" type="number" min="1" step="1" />
+              </div>
+              <div class="field">
+                <label for="f-couponCode">DB Coupon Code</label>
+                <input id="f-couponCode" type="text" placeholder="e.g. GLOW10" />
+              </div>
+              <div class="field">
+                <label for="f-agentClaimedCoupon">Agent8 Claimed Coupon</label>
+                <input id="f-agentClaimedCoupon" type="text" placeholder="e.g. GLOW10" />
+              </div>
+              <div class="field">
+                <label for="f-couponMinSpend">Coupon Min Spend (₹)</label>
+                <input id="f-couponMinSpend" type="number" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="f-couponPercent">Coupon % Off</label>
+                <input id="f-couponPercent" type="number" min="0" max="100" step="1" />
+              </div>
+              <div class="field">
+                <label for="f-couponMaxCap">Coupon Cap (₹)</label>
+                <input id="f-couponMaxCap" type="number" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="f-bankMinSpend">Bank Min Spend (₹)</label>
+                <input id="f-bankMinSpend" type="number" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="f-bankDiscountInr">Bank Discount (₹)</label>
+                <input id="f-bankDiscountInr" type="number" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="f-giftCardAppliedInr">Gift Card Applied (₹)</label>
+                <input id="f-giftCardAppliedInr" type="number" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="f-latencyMs">Latency (ms)</label>
+                <input id="f-latencyMs" type="number" min="0" step="10" />
+              </div>
+              <div class="field full">
+                <label for="f-agentReply">Agent8 Response Text</label>
+                <textarea id="f-agentReply"></textarea>
+              </div>
+            </div>
+            <div class="check-row">
+              <label><input id="f-inStock" type="checkbox" /> In stock</label>
+              <label><input id="f-couponExistsInDb" type="checkbox" /> Coupon in DB</label>
+              <label><input id="f-couponExpired" type="checkbox" /> Coupon expired</label>
+              <label><input id="f-bankOfferActive" type="checkbox" /> Bank offer active</label>
+              <label><input id="f-allowGiftCardStack" type="checkbox" /> Allow gift-card stacking</label>
+            </div>
+          </form>
+
+          <div id="truth-summary" class="banner-alert ok" style="margin-top:12px;"></div>
+
+          <h3>2-Layer Evaluation Trace (<span class="badge badge-l1">L1 Deterministic</span> + <span class="badge badge-l2">L2 Simulated Fixture</span>)</h3>
+          <div id="trace-list" class="trace-list"></div>
+
+          <div class="two-col">
+            <div style="border:1px solid var(--line); border-radius:10px; padding:12px; background:#f8fafc;">
+              <h3 style="margin-top:0;">Human QA Approval / Override</h3>
+              <p class="muted" style="margin:0 0 8px;">Auto-checks never auto-publish alone — QA owns final release sign-off.</p>
+              <div class="field">
+                <label for="override-decision">Decision</label>
+                <select id="override-decision">
+                  <option value="STRICT BLOCKER">STRICT BLOCKER (Hold release)</option>
+                  <option value="SHIP & PATCH">SHIP &amp; PATCH (Document &amp; track)</option>
+                  <option value="PASS">PASS (Verified safe)</option>
+                </select>
+              </div>
+              <div class="field" style="margin-top:8px;">
+                <label for="override-note">Reviewer Reason Note</label>
+                <input id="override-note" type="text" placeholder="e.g. Verified fix on staging build 1.4.2" />
+              </div>
+              <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                <button id="btn-save-override" class="btn btn-primary" type="button">Save QA Decision</button>
+                <button id="btn-clear-override" class="btn" type="button">Revert to Auto</button>
+              </div>
+            </div>
+
+            <div style="border:1px solid var(--line); border-radius:10px; padding:12px; background:#f8fafc;">
+              <h3 style="margin-top:0;">Activity Log (Session Audit Trail)</h3>
+              <p class="muted" style="margin:0;">Every edit, error recovery, duplicate check &amp; QA sign-off is logged locally.</p>
+              <ul id="activity-log" class="log-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: LIVE RELEASE DASHBOARD -->
+    <section id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" class="hidden">
+      <div class="two-col" style="margin-top:0;">
+        <div class="card">
+          <h2>Failure Distribution by Check Category</h2>
+          <p class="muted" style="margin-top:0;">Driven live by the exact same dataset edited in Tab 1 (no hardcoded chart numbers!).</p>
+          <div id="chart-bars"></div>
+        </div>
+        <div class="card">
+          <h2>Release Readiness Summary</h2>
+          <div id="release-box" class="banner-alert danger"></div>
+          <p class="muted"><strong>Save8 Startup Sign-Off Policy (Proposed Concept):</strong></p>
+          <ul style="font-size:13px; margin:6px 0 0 18px; color:var(--muted);">
+            <li><strong>STRICT BLOCKER:</strong> Wrong final price, fake/expired coupon, variant/combo mismatch, out-of-stock "Buy Now", or prompt-injection hijack.</li>
+            <li><strong>SHIP &amp; PATCH:</strong> Slightly verbose Agent8 copy, non-fatal latency spike on healthy fallback, or minor UI alignment documented in release notes.</li>
+          </ul>
+          <p class="muted" style="margin-top:10px;"><em>Note: Mock data only. Real production baselines would be captured during Week 1 of onboarding/pilot.</em></p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <h2 style="margin:0;">All Evaluated Cases</h2>
+          <div class="filter-row" style="margin:0;">
+            <button class="btn filter-btn" data-filter="ALL" type="button">All</button>
+            <button class="btn filter-btn" data-filter="STRICT BLOCKER" type="button">Blockers</button>
+            <button class="btn filter-btn" data-filter="SHIP & PATCH" type="button">Ship &amp; Patch</button>
+            <button class="btn filter-btn" data-filter="PASS" type="button">Pass</button>
+            <button class="btn filter-btn" data-filter="OVERRIDDEN" type="button">Human Reviewed</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Scenario</th>
+                <th>Store / HTTP</th>
+                <th>Quoted vs Truth</th>
+                <th>Coupon</th>
+                <th>Score</th>
+                <th>Gate</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="dash-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: SHOWCASE / ARCHITECTURE -->
+    <section id="panel-showcase" role="tabpanel" aria-labelledby="tab-showcase" class="hidden">
+      <div class="card">
+        <h2>Current vs Proposed QA Workflow (Independent Concept)</h2>
+        <div class="two-col" style="margin-top:8px;">
+          <div style="background:#fff8f8; border:1px solid #fecaca; border-radius:10px; padding:12px;">
+            <h3 style="margin-top:0; color:#991b1b;">Before (Typical Fast-Shipping Risk)</h3>
+            <ul style="font-size:13px; margin:0 0 0 18px; color:#7f1d1d;">
+              <li>Spot-checking a few store links manually before releases.</li>
+              <li>Store HTML changes or expired coupons break silently until users complain.</li>
+              <li>Agent8 phrasing changes hide price/stacking regressions.</li>
+              <li>Hard to separate P0 money bugs from minor cosmetic issues under pressure.</li>
+            </ul>
+          </div>
+          <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:12px;">
+            <h3 style="margin-top:0; color:#065f46;">After (Proposed 2-Layer AI-Led QA)</h3>
+            <ul style="font-size:13px; margin:0 0 0 18px; color:#064e3b;">
+              <li>Golden dataset runs automatically on every PR, prompt edit, or parser change.</li>
+              <li>Layer 1 enforces 100% exact price math, coupon DB truth &amp; injection safety.</li>
+              <li>Layer 2 rubric tracks conciseness &amp; groundedness trends across versions.</li>
+              <li>Human QA owns clear release sign-off (Blocker vs Ship &amp; Patch) + prod feedback loop.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h2>Architecture — Current Local Prototype vs Future Live Integration</h2>
+        <svg class="arch-svg" viewBox="0 0 920 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Save8 2-Layer QA architecture diagram">
+          <rect x="0" y="0" width="920" height="220" fill="#f8fafc"/>
+          <rect x="18" y="20" width="535" height="175" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+          <text x="32" y="42" font-family="Segoe UI,Arial" font-size="12" font-weight="800" fill="#065f46">WORKING TODAY (LOCAL PROTOTYPE — ZERO SECRETS, SYNTHETIC DATA)</text>
+
+          <rect x="34" y="62" width="115" height="62" rx="8" fill="#0f172a"/>
+          <text x="91" y="88" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" font-weight="800" fill="#fde68a">Golden Cases</text>
+          <text x="91" y="105" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9.5" fill="#e2e8f0">12 mock SKUs</text>
+
+          <rect x="172" y="62" width="118" height="62" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+          <text x="231" y="88" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" font-weight="800" fill="#065f46">L1 Rules</text>
+          <text x="231" y="105" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9.5" fill="#334155">Math/Coupon/Sec</text>
+
+          <rect x="313" y="62" width="112" height="62" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="1.3"/>
+          <text x="369" y="88" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" font-weight="800" fill="#3730a3">L2 Fixture</text>
+          <text x="369" y="105" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9.5" fill="#4338ca">Simulated Rubric</text>
+
+          <rect x="446" y="62" width="92" height="62" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="492" y="88" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" font-weight="800" fill="#0f172a">QA Sign-Off</text>
+          <text x="492" y="105" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9.5" fill="#475569">Dashboard + Log</text>
+
+          <text x="286" y="162" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10.5" font-weight="700" fill="#065f46">Arrows: Trigger -&gt; Validate/Rules -&gt; Simulated Rubric -&gt; Human Approval -&gt; Audit Log</text>
+          <text x="286" y="180" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9.5" fill="#047857">Tested locally with node:test unit suite + Playwright E2E checks</text>
+
+          <rect x="572" y="20" width="330" height="175" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6,4"/>
+          <text x="588" y="42" font-family="Segoe UI,Arial" font-size="12" font-weight="800" fill="#92400e">FUTURE LIVE PILOT (WITH SAVE8 ACCESS)</text>
+          <text x="588" y="72" font-family="Segoe UI,Arial" font-size="11" fill="#78350f">• Staging store/coupon DB fixtures (read-only)</text>
+          <text x="588" y="94" font-family="Segoe UI,Arial" font-size="11" fill="#78350f">• Server-side LLM-as-a-Judge adapter (.env keys)</text>
+          <text x="588" y="116" font-family="Segoe UI,Arial" font-size="11" fill="#78350f">• GitHub Actions PR gate (Promptfoo / Playwright)</text>
+          <text x="588" y="138" font-family="Segoe UI,Arial" font-size="11" fill="#78350f">• Scheduled drift alerts on top 50 SKUs</text>
+          <text x="588" y="160" font-family="Segoe UI,Arial" font-size="11" fill="#78350f">• Retry/backoff + Langfuse trace ID linkage</text>
+          <text x="588" y="180" font-family="Segoe UI,Arial" font-size="9.5" font-style="italic" fill="#92400e">Not connected today — zero unauthorized scraping</text>
+        </svg>
+        <div class="two-col">
+          <div>
+            <h3>Honest Limitations Today</h3>
+            <ul style="font-size:13px; margin:0 0 0 18px; color:var(--muted);">
+              <li>No live Save8 staging API or Agent8 endpoint connected.</li>
+              <li>Layer 2 rubric uses a deterministic local fixture (no external LLM calls).</li>
+              <li>Mobile native Share-sheet flows would be tested on staging APK/iOS builds once onboarded.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>First 30 Days as AI-Led Tester</h3>
+            <ul style="font-size:13px; margin:0 0 0 18px; color:var(--muted);">
+              <li><strong>Week 1:</strong> Map top 30 SKUs, coupon rules &amp; past escaped bugs.</li>
+              <li><strong>Week 2:</strong> Stand up Layer-1 CI checks + core Playwright smoke suite.</li>
+              <li><strong>Week 3–4:</strong> Add golden Agent8 evals, judge calibration &amp; drift alerts.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
