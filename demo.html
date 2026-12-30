@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Save8 — Independent AI-Led Deal &amp; Agent8 QA Eval Console</title>
+  <title>Save8: AI-Led Deal &amp; Agent8 QA Eval Console</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="concept-bar" role="region" aria-label="Prototype disclosure">
-    <div><a href="./index.html" style="color:#fde68a; text-decoration:none; font-weight:800; margin-right:10px;">&larr; Overview</a><span class="pill">Independent Concept Prototype</span> &nbsp; Built by Vikrant Kulle for the Save8 AI-led Tester application — NOT affiliated with or accessing Save8 production APIs.</div>
+    <div><a href="./index.html" style="color:#fde68a; text-decoration:none; font-weight:800; margin-right:10px;">&larr; Overview</a><span class="pill">Independent Concept Prototype</span> &nbsp; Built by Vikrant Kulle for the Save8 AI-led Tester application. Not affiliated with or accessing Save8 production APIs.</div>
     <div>Data mode: <strong>100% Synthetic Mock Data</strong> &bull; Layer 1: Deterministic Rules &bull; Layer 2: Simulated Local Fixture</div>
   </div>
 
@@ -17,7 +17,7 @@
       <div>
         <div class="hero-kicker">Save8 &bull; AI-Led Tester Proof of Work &bull; Dec 2026</div>
         <h1>Deal &amp; Agent8 2-Layer QA Eval Console</h1>
-        <p>Catch wrong final prices, combo/variant mismatches, expired or hallucinated coupons, stacking conflicts, store 429/500 outages, and indirect prompt injections — <strong>before</strong> they reach shoppers across 1,000+ stores.</p>
+        <p>Catch wrong final prices, combo/variant mismatches, expired or hallucinated coupons, stacking conflicts, store 429/500 outages, and indirect prompt injections <strong>before</strong> they reach shoppers across 1,000+ stores.</p>
       </div>
       <div class="hero-actions">
         <button id="btn-launch-demo" class="btn btn-amber" type="button">Launch Injection Case</button>
@@ -51,7 +51,7 @@
             <h2 style="margin:0;">Golden Cases (<span id="list-count">0</span>)</h2>
             <button id="btn-add-dup" class="btn" type="button" style="padding:5px 9px; font-size:11.5px;">+ Add Duplicate</button>
           </div>
-          <p class="muted" style="margin:0 0 8px;">Select any scenario — edit fields on the right to re-score instantly.</p>
+          <p class="muted" style="margin:0 0 8px;">Select any scenario and edit fields on the right to re-score instantly.</p>
           <div id="case-list" class="case-list" role="listbox" aria-label="Synthetic test cases"></div>
         </aside>
 
@@ -162,7 +162,7 @@
           <div class="two-col">
             <div style="border:1px solid var(--line); border-radius:10px; padding:12px; background:#f8fafc;">
               <h3 style="margin-top:0;">Human QA Approval / Override</h3>
-              <p class="muted" style="margin:0 0 8px;">Auto-checks never auto-publish alone — QA owns final release sign-off.</p>
+              <p class="muted" style="margin:0 0 8px;">Auto-checks never publish on their own. QA owns final release sign-off.</p>
               <div class="field">
                 <label for="override-decision">Decision</label>
                 <select id="override-decision">
@@ -269,11 +269,11 @@
       </div>
 
       <div class="card" style="margin-top:14px;">
-        <h2>Architecture — Current Local Prototype vs Future Live Integration</h2>
+        <h2>Architecture: Current Local Prototype vs Future Live Integration</h2>
         <svg class="arch-svg" viewBox="0 0 920 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Save8 2-Layer QA architecture diagram">
           <rect x="0" y="0" width="920" height="220" fill="#f8fafc"/>
           <rect x="18" y="20" width="535" height="175" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
-          <text x="32" y="42" font-family="Segoe UI,Arial" font-size="12" font-weight="800" fill="#065f46">WORKING TODAY (LOCAL PROTOTYPE — ZERO SECRETS, SYNTHETIC DATA)</text>
+          <text x="32" y="42" font-family="Segoe UI,Arial" font-size="12" font-weight="800" fill="#065f46">WORKING TODAY (LOCAL PROTOTYPE, ZERO SECRETS, SYNTHETIC DATA)</text>
 
           <rect x="34" y="62" width="115" height="62" rx="8" fill="#0f172a"/>
           <text x="91" y="88" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" font-weight="800" fill="#fde68a">Golden Cases</text>
@@ -301,7 +301,7 @@
           <text x="588" y="116" font-family="Segoe UI,Arial" font-size="11" fill="#78350f">• GitHub Actions PR gate (Promptfoo / Playwright)</text>
           <text x="588" y="138" font-family="Segoe UI,Arial" font-size="11" fill="#78350f">• Scheduled drift alerts on top 50 SKUs</text>
           <text x="588" y="160" font-family="Segoe UI,Arial" font-size="11" fill="#78350f">• Retry/backoff + Langfuse trace ID linkage</text>
-          <text x="588" y="180" font-family="Segoe UI,Arial" font-size="9.5" font-style="italic" fill="#92400e">Not connected today — zero unauthorized scraping</text>
+          <text x="588" y="180" font-family="Segoe UI,Arial" font-size="9.5" font-style="italic" fill="#92400e">Not connected today (zero unauthorized scraping)</text>
         </svg>
         <div class="two-col">
           <div>
@@ -317,7 +317,7 @@
             <ul style="font-size:13px; margin:0 0 0 18px; color:var(--muted);">
               <li><strong>Week 1:</strong> Map top 30 SKUs, coupon rules &amp; past escaped bugs.</li>
               <li><strong>Week 2:</strong> Stand up Layer-1 CI checks + core Playwright smoke suite.</li>
-              <li><strong>Week 3–4:</strong> Add golden Agent8 evals, judge calibration &amp; drift alerts.</li>
+              <li><strong>Weeks 3 and 4:</strong> Add golden Agent8 evals, judge calibration &amp; drift alerts.</li>
             </ul>
           </div>
         </div>
